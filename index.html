@@ -390,7 +390,7 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
 
     <!-- ===== Hotels ===== -->
     <section class="view" id="hotelsView" data-view="hotels" hidden>
-      <div class="page-h"><h1>Hotels</h1><p>7 Unterkünfte · 16 Nächte · CHF 7’269</p></div>
+      <div class="page-h"><h1>Hotels</h1><p>7 Unterkünfte · 16 Nächte · CHF 8’407</p></div>
       <div class="pad" id="hotels"></div>
     </section>
 
@@ -440,7 +440,7 @@ const HOTELS = [
   {id:'vil', no:1, name:'Jetwing Vil Uyana', region:'Sigiriya', si:'සීගිරිය', ll:[7.9468,80.7378], in:'2026-12-31', out:'2027-01-03', n:3, chf:1973, room:'Villa Paddy Dwelling with Pool', meals:'Frühstück inklusive · Silvesterdinner optional', rating:'4,8', kind:'Hotel', q:'Jetwing Vil Uyana Sigiriya'},
   {id:'mad', no:2, name:'Madulkelle Tea and Eco Lodge', region:'Madulkelle · bei Kandy', si:'මහනුවර', ll:[7.3965,80.7305], in:'2027-01-03', out:'2027-01-05', n:2, chf:775, room:'Deluxe-Zelt mit Bergblick', meals:'Frühstück inklusive', rating:'4,5', kind:'Lodge', q:'Madulkelle Tea and Eco Lodge'},
   {id:'ted', no:3, name:'Te Dalu Resort & Spa', region:'Ella', si:'ඇල්ල', ll:[6.8955,81.0405], in:'2027-01-05', out:'2027-01-08', n:3, chf:887, room:'Superior-Zimmer, Balkon mit Bergblick', meals:'Frühstück inklusive', rating:'4,7', kind:'Resort-Hotel', q:'Te Dalu Resort & Spa Ella'},
-  {id:'yal', no:4, name:'Cinnamon Wild Yala', region:'Yala', si:'යාල', ll:[6.2690,81.4010], in:'2027-01-08', out:'2027-01-10', n:2, chf:795, room:'Jungle Chalet', meals:'Frühstück + Abendessen inklusive', rating:null, kind:'Resort', q:'Cinnamon Wild Yala'},
+  {id:'yal', no:4, name:'Hilton Yala Resort', region:'Yala · Palatupana', si:'යාල', ll:[6.2730,81.4000], in:'2027-01-08', out:'2027-01-10', n:2, chf:1933, room:'Deluxe-Zimmer, 1 King-Bett', meals:'In der Buchungsbestätigung nicht ersichtlich', rating:null, kind:'Resort', q:'Hilton Yala Resort Palatupana', note:'Check-in ab 15:00, Check-out bis 12:00. Kostenlos stornierbar bis 1.1.2027, 23:59 Ortszeit. Zahlung vor Ort in Landeswährung: USD 2’328.16 (≈ CHF 1’933, Kurs kann sich ändern).'},
   {id:'ana', no:5, name:'Anantara Peace Haven Tangalle', region:'Tangalle · Südküste', si:'තංගල්ල', ll:[6.0062,80.7695], in:'2027-01-10', out:'2027-01-14', n:4, chf:2490, room:'Premier-Zimmer mit Strandzugang', meals:'Frühstück inklusive', rating:'4,8', kind:'Resort', q:'Anantara Peace Haven Tangalle Resort'},
   {id:'arc', no:6, name:'The Archives Galle Fort', region:'Galle · Pedlar Street', si:'ගාල්ල', ll:[6.0270,80.2172], in:'2027-01-14', out:'2027-01-15', n:1, chf:166, room:'Suite im historischen Fort', meals:'Keine Mahlzeit inklusive', rating:'4,8', kind:'Boutique', q:'The Archives Galle Fort Pedlar Street'},
   {id:'lag', no:7, name:'Jetwing Lagoon Wellness', region:'Negombo', si:'මීගමුව', ll:[7.1600,79.8380], in:'2027-01-15', out:'2027-01-16', n:1, chf:183, room:'Luxus-Doppelzimmer', meals:'Frühstück inklusive', rating:'4,5', kind:'Hotel', q:'Jetwing Lagoon Negombo'}
@@ -523,7 +523,7 @@ const DAYS = [
     warn:'Baden in natürlichen Becken ist nicht immer sicher: Strömung, Wasserstand, rutschige Felsen. Nur mit lokalem Guide und bei geeigneten Bedingungen.'},
   {d:'2027-01-08', title:'Von Ella nach Yala', route:'Ella → Yala', drive:'2,5–3,5 h', hotel:'yal', tags:['Transfer','Wildlife'],
     intro:'Raus aus den Bergen, hinunter zum Nationalpark.',
-    sched:[['09:00','Abfahrt in Ella'],['Unterwegs','Kurzer Halt bei den Ravana Falls, falls noch nicht gesehen'],['Mittag','Ankunft in der Yala-Region'],['Nachmittag','Erste Safari']],
+    sched:[['09:00','Abfahrt in Ella'],['Unterwegs','Kurzer Halt bei den Ravana Falls, falls noch nicht gesehen'],['Mittag','Ankunft in der Yala-Region, Check-in ab 15:00'],['Nachmittag','Erste Safari']],
     tip:'Nachmittagssafari heute, zweite Safari am Morgen des 9. Januar – dann ist der Rest des Tages frei.'},
   {d:'2027-01-09', title:'Safari im Yala-Nationalpark', route:'Yala National Park', drive:'Safari 3–4 h', hotel:'yal', tags:['Wildlife','Relax'],
     intro:'Heute heisst es früh aufstehen.',
@@ -531,7 +531,7 @@ const DAYS = [
     tip:'Eine dritte Safari ist nicht nötig. Eine Leopardensichtung ist nie garantiert.'},
   {d:'2027-01-10', title:'An die Südküste', route:'Yala → Tangalle', drive:'2–3 h', hotel:'ana', tags:['Transfer','Relax'],
     intro:'Jetzt beginnt der entspannte Teil der Reise.',
-    sched:[['Morgen','Nach dem Frühstück Fahrt an die Südküste'],['Nachmittag','Einchecken, Pool und Strand'],['Abend','Schönes Abendessen']],
+    sched:[['Morgen','Nach dem Frühstück Check-out (bis 12:00) und Fahrt an die Südküste'],['Nachmittag','Einchecken, Pool und Strand'],['Abend','Schönes Abendessen']],
     tip:'Heute keinerlei Ausflüge.'},
   {d:'2027-01-11', title:'Strand und Erholung', route:'Tangalle', hotel:'ana', tags:['Relax'],
     intro:'Ein komplett freier Tag nach zehn Tagen Rundreise.',
@@ -558,7 +558,7 @@ const DAYS = [
 ];
 
 const BUDGET = [
-  {k:'Hotels', v:7269, st:'berechnet', c:'var(--maroon)'},
+  {k:'Hotels', v:8407, st:'berechnet', c:'var(--maroon)'},
   {k:'Flüge SWISS', v:2938, st:'fix', c:'var(--ocean)'},
   {k:'Fahrer & Transfers', v:950, st:'Budget', c:'var(--tea)'},
   {k:'Essen & Getränke', v:800, st:'Budget', c:'var(--gold)'},
@@ -690,6 +690,7 @@ function renderHotels(){
       <div class="facts">
         <div class="full"><span>Zimmer</span>${esc(h.room)}</div>
         <div class="full"><span>Verpflegung</span>${esc(h.meals)}</div>
+        ${h.note?`<div class="full"><span>Buchung</span>${esc(h.note)}</div>`:''}
         <div><span>Preis</span><b class="num">${chf(h.chf)}</b></div>
         <div><span>Pro Nacht</span><b class="num">${chf(h.chf/h.n)}</b></div>
       </div>
