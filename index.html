@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#8D153A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Sri Lanka 2026/27</title>
+<meta name="claude:search" content="Mobile Reise-App für eine Sri-Lanka-Rundreise mit interaktiver Karte der Hotels und Route, Tagesplan, Wetter pro Tag und Ort, Hotelübersicht, Fahrerdetails, Budget und offenen Punkten. Gestaltet in Weinrot und Tempelgold mit Lotus-Ornament.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -70,13 +71,13 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- app shell ---------- */
-.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+.app{height:100%;padding-top:env(safe-area-inset-top,0px);max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
 @media (min-width:520px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 .views{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .pad{padding-inline:16px;padding-block:0 28px}
 
-.tabbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:1000}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:1000}
 .tab{appearance:none;border:0;background:none;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;letter-spacing:.01em}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-selected="true"]{color:var(--maroon)}
@@ -318,6 +319,49 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
 .page-h h1{font-size:34px;font-weight:800}
 .page-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
 
+
+/* ---------- driver + weather ---------- */
+.drv{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.drv .ic{width:40px;height:40px;border-radius:12px;background:var(--tea-soft);display:grid;place-items:center}
+.drv .ic svg{width:22px;height:22px;stroke:var(--tea);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.drv h3{font-size:19px;margin-top:2px}
+.drv p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.drv .linkbtn{margin-top:6px}
+.drvlist{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.drvlist li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;font-size:13.5px;align-items:start}
+.drvlist .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.drvlist b{font-weight:700}
+.drvlist small{display:block;color:var(--muted);font-size:12.5px}
+.copy{appearance:none;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:700;color:var(--maroon);cursor:pointer;margin-left:6px;min-height:26px}
+.drvnotes{margin:12px 0 0;padding:10px 12px 10px 28px;background:var(--surface-2);border-radius:12px;font-size:13px;display:grid;gap:4px}
+.wxnote{margin-top:6px;font-size:13.5px}
+.wxnote p{margin:0}
+.wxplace{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 8px}
+.wxplace h2{font-size:22px;font-weight:700}
+.wxplace a{font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.wxrows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wxrows li{display:grid;grid-template-columns:50px 30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.wxrows li:last-child{border-bottom:0}
+.wxd{line-height:1.1}
+.wxd b{display:block;font-family:var(--f-display);font-size:20px;font-weight:800}
+.wxd span{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wxi svg{width:28px;height:28px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wxi .sun{stroke:var(--gold)}.wxi .cl{stroke:var(--muted)}.wxi .dr{stroke:var(--ocean)}.wxi .bolt{stroke:var(--warn)}
+.wxt{font-size:13.5px;min-width:0}
+.wxt b{display:block;font-weight:600;font-size:14px}
+.wxt small{color:var(--muted);font-size:12px}
+.rbar{display:block;height:5px;border-radius:3px;background:var(--surface-2);margin-top:5px;overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--ocean);border-radius:3px}
+.wxtemp{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wxtemp b{display:block;font-size:17px;font-weight:700}
+.wxtemp span{font-size:12px;color:var(--muted)}
+.wxrows li.clim .wxt b{font-weight:500}
+.typ{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);margin-left:4px;vertical-align:1px}
+.fc{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--ocean-soft);color:var(--ocean);margin-left:4px;vertical-align:1px}
+.wx{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600}
+.wx svg{width:16px;height:16px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wx .sun{stroke:var(--gold)}.wx .cl{stroke:var(--muted)}.wx .dr{stroke:var(--ocean)}.wx .bolt{stroke:var(--warn)}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -342,6 +386,10 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
           <div class="stat"><b>7</b><span>Hotels</span></div>
           <div class="stat"><b>16</b><span>Nächte</span></div>
           <div class="stat"><b>8</b><span>Transfers</span></div>
+        </div>
+        <div class="card drv">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/></svg></div>
+          <div><div class="eyebrow">Privater Fahrer · 03.–10.01.</div><h3>Sheema Travels</h3><p>Sedan · Abholung So 03.01., 08:00 im Jetwing Vil Uyana</p><button class="linkbtn" data-go="mehr">Fahrer-Details →</button></div>
         </div>
 
         <div class="section-h"><h2>Route</h2><span class="aside">Natur, Wildlife, Kultur &amp; Erholung</span></div>
@@ -396,6 +444,15 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
       <div class="pad" id="days"></div>
     </section>
 
+    <!-- ===== Wetter ===== -->
+    <section class="view" id="wxView" data-view="wetter" hidden>
+      <div class="page-h"><h1>Wetter</h1><p>Prognose vom 29.12.2026 für 31.12.–6.1., danach typische Januarwerte</p></div>
+      <div class="pad">
+        <div class="card wxnote"><p>Das Wetteramt erwartet ab Anfang Januar deutlich weniger Regen. Im Hochland und rund um Yala bleiben Schauer möglich, meist am Nachmittag. An der Süd- und Westküste ist Trockenzeit.</p><p class="foot">Die Werte hier aktualisieren sich nicht von selbst. Für die neueste Prognose den Link beim Ort öffnen.</p></div>
+        <div id="wx"></div>
+      </div>
+    </section>
+
     <!-- ===== Hotels ===== -->
     <section class="view" id="hotelsView" data-view="hotels" hidden>
       <div class="page-h"><h1>Hotels</h1><p>7 Unterkünfte · 16 Nächte · CHF 8’407</p></div>
@@ -406,6 +463,28 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
     <section class="view" id="moreView" data-view="mehr" hidden>
       <div class="page-h"><h1>Planung</h1><p>Budget, offene Punkte und Transfers</p></div>
       <div class="pad">
+        <div class="section-h"><h2>Privater Fahrer</h2><span class="aside">Buchung BK-SL5763</span></div>
+        <div class="card" id="driver">
+          <ul class="drvlist">
+            <li><span class="k">Agentur</span><span><b>Sheema Travels</b><small>Katunayake, beim Flughafen Colombo</small></span></li>
+            <li><span class="k">Zeitraum</span><span><b>So 03.01. – So 10.01.</b><small>8 Tage, 2 Erwachsene</small></span></li>
+            <li><span class="k">Abholung</span><span><b>So 03.01., 08:00</b><small>Jetwing Vil Uyana, Sigiriya</small></span></li>
+            <li><span class="k">Ende</span><span><b>So 10.01.</b><small>Anantara Peace Haven Tangalle</small></span></li>
+            <li><span class="k">Fahrzeug</span><span><b>Sedan</b><small>Toyota Prius, Honda Fit Shuttle o. ä.</small></span></li>
+            <li><span class="k">Fahrer</span><span><b>Name und Nummer folgen</b><small>ca. 24 h vor der Abholung</small></span></li>
+            <li><span class="k">Preis</span><span><b class="num">LKR 167’475</b><small>ca. CHF 437 · Rechnung fällig 03.01., Zahlungsweise noch klären</small></span></li>
+            <li><span class="k">Kilometer</span><span><b>900 km inklusive</b><small>danach LKR 150 pro km</small></span></li>
+            <li><span class="k">Inklusive</span><span>Benzin, Maut, Parkgebühren, Kost und Logis des Fahrers<small>Nicht inklusive: Eintritte, euer Essen</small></span></li>
+            <li><span class="k">Kontakt</span><span><b>Sumaiya</b>, Koordinatorin<small>WhatsApp <span class="num">+94 77 763 1925</span><button class="copy" data-copy="+94777631925">Kopieren</button></small><small>sumaiya@sheematravels.com<button class="copy" data-copy="sumaiya@sheematravels.com">Kopieren</button></small><small>Büro <span class="num">+94 77 894 2710</span><button class="copy" data-copy="+94778942710">Kopieren</button></small></span></li>
+          </ul>
+          <ul class="drvnotes">
+            <li>Vertrag am 03.01. vor der Abfahrt unterschreiben, der Fahrer bringt ihn mit.</li>
+            <li>Tacho jeden Morgen und Abend fotografieren.</li>
+            <li>Fahrer arbeitet bis 21:00 und braucht 10 h Ruhe.</li>
+            <li>Nicht direkt beim Fahrer zahlen, ausser Sheema bestätigt es schriftlich.</li>
+          </ul>
+        </div>
+
         <div class="section-h"><h2>Budget</h2><span class="aside">Planungskurs USD/CHF 0.80</span></div>
         <div class="card" id="budget"></div>
 
@@ -413,7 +492,7 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
         <ul class="todo" id="todos"></ul>
         <p class="foot">Häkchen werden nur auf diesem Gerät gespeichert.</p>
 
-        <div class="section-h"><h2>Transfers</h2><span class="aside">Fahrer ideal 31.12.–10.01.</span></div>
+        <div class="section-h"><h2>Transfers</h2><span class="aside">Fahrer Sheema 03.–10.01.</span></div>
         <div class="card" style="padding-block:4px"><ul class="tlist" id="transfers"></ul></div>
 
         <div class="section-h"><h2>Gut zu wissen</h2></div>
@@ -422,9 +501,9 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
           <div class="card info"><span>Notruf</span><b class="mono">119</b><small>Polizei · Ambulanz 1990</small></div>
           <div class="card info"><span>Strom</span><b>230 V</b><small>Stecker Typ D und G, Adapter mitnehmen</small></div>
           <div class="card info"><span>Meer</span><b>Strömung</b><small>Südküste: Hotelpersonal fragen</small></div>
-          <div class="card info full"><span>Hochland-Zug 05.01.</span><b style="font-size:15px">Sitzplatzreservierung Sri Lanka Railways</b>
-            <small>Fahrplan und Streckenstatus im Nov/Dez 2026 prüfen.</small><br>
-            <a class="extlink" href="https://seatreservation.railway.gov.lk" target="_blank" rel="noopener">seatreservation.railway.gov.lk ↗</a></div>
+          <div class="card info"><span>Bargeld Fahrer</span><b>USD</b><small>Sheema nimmt 50er- und 100er-Noten, online +4 %</small></div>
+          <div class="card info"><span>Fahrtage</span><b>Lang</b><small>Hochland ca. 25 km/h, vor Dunkelheit (18:15) ankommen</small></div>
+          <div class="card info full"><span>Notfall Fahrer</span><b style="font-size:15px">Sumaiya, Sheema Travels</b><small>WhatsApp <span class="num">+94 77 763 1925</span> · Buchung BK-SL5763</small></div>
         </div>
       </div>
     </section>
@@ -434,6 +513,7 @@ path.route-air{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4
     <button class="tab" role="tab" data-go="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-3 8 0 11 3-3 3-7 0-11z"/><path d="M12 14c-4-1-7 0-9 2 3 2 6 2 9-2zM12 14c4-1 7 0 9 2-3 2-6 2-9-2z"/><path d="M12 14v7"/></svg>Reise</button>
     <button class="tab" role="tab" data-go="karte" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Karte</button>
     <button class="tab" role="tab" data-go="tage" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tage</button>
+    <button class="tab" role="tab" data-go="wetter" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1M2.5 8h1M4.1 4.1l.7.7M11.9 4.1l-.7.7"/><path d="M9.5 20h8a3.5 3.5 0 0 0 0-7 4.5 4.5 0 0 0-8.5-1A3.6 3.6 0 0 0 9.5 20z"/></svg>Wetter</button>
     <button class="tab" role="tab" data-go="hotels" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12"/><path d="M3 20h18M9 20v-6h6v6"/></svg>Hotels</button>
     <button class="tab" role="tab" data-go="mehr" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Planung</button>
   </nav>
@@ -460,7 +540,8 @@ const POIS = [
   {name:'Dambulla Cave Temple', ll:[7.8567,80.6492], day:'02.01.', txt:'Höhlentempel, ca. 1,5 h plus Anfahrt.'},
   {name:'Elefantensafari Minneriya', ll:[8.0330,80.8600], day:'01.01.', txt:'Oder Kaudulla / Hurulu Eco Park – je nach Elefantenlage.'},
   {name:'Zahntempel Kandy', ll:[7.2936,80.6413], day:'03.01.', txt:'Stopp auf dem Weg ins Hochland, Mittagessen in Kandy.'},
-  {name:'Bahnhof Nanu Oya', ll:[6.9431,80.7472], day:'05.01.', txt:'Einstieg in den Zug nach Ella (oder Ambewela).', train:true},
+  {name:'Ramboda-Wasserfälle', ll:[7.0560,80.6950], day:'05.01.', txt:'Halt an der Strasse ins Hochland.'},
+  {name:'Nuwara Eliya', ll:[6.9497,80.7891], day:'05.01.', txt:'Mittagshalt auf dem Weg nach Ella.'},
   {name:'Nine Arch Bridge', ll:[6.8768,81.0608], day:'06.01.', txt:'1–1,5 h. Zugdurchfahrt lokal prüfen.'},
   {name:'Little Adam’s Peak', ll:[6.8670,81.0600], day:'06.01.', txt:'Einfache Wanderung, 1–2 h.'},
   {name:'Ravana Falls', ll:[6.8445,81.0525], day:'07.01. / 08.01.', txt:'Naturtag oder kurzer Halt auf dem Weg nach Yala.'},
@@ -481,7 +562,7 @@ const LEGS_ROAD = [
   [[6.0062,80.7695],[5.97,80.62],[5.948,80.535],[5.947,80.457],[6.00,80.30],[6.0270,80.2172]],
   [[6.0270,80.2172],[6.12,80.17],[6.40,80.08],[6.70,79.98],[6.93,79.87],[7.08,79.85],[7.1600,79.8380]]
 ];
-const LEG_TRAIN = [[6.9431,80.7472],[6.857,80.83],[6.766,80.951],[6.8297,80.9895],[6.8766,81.0460],[6.8955,81.0405]];
+const LEG_TRAIN = [[6.9431,80.7472],[6.9497,80.7891],[6.905,80.913],[6.8297,80.9895],[6.8766,81.0460],[6.8955,81.0405]];
 
 const REGIONS = [
   {t:'Kulturelles Dreieck', ll:[8.25,80.55]},
@@ -494,7 +575,7 @@ const DAYS = [
     intro:'Nachtflug mit SWISS direkt nach Colombo.',
     sched:[['Abends','Abflug Zürich']]},
   {d:'2026-12-31', title:'Ankunft in Sri Lanka', route:'Flughafen Colombo → Sigiriya', drive:'3,5–4,5 h', hotel:'vil', tags:['Transfer','Relax'],
-    intro:'Ein privater Fahrer holt euch direkt am Flughafen ab. Die Zeiten sind bewusst grosszügig angesetzt.',
+    intro:'Ein Transfer holt euch direkt am Flughafen ab. Die Zeiten sind bewusst grosszügig angesetzt.',
     sched:[['08:00','Landung in Colombo'],['09:30–10:30','Einreise, Gepäck, Fahrer treffen'],['10:30','Abfahrt Richtung Sigiriya'],['14:30–15:30','Ankunft beim Hotel'],['Nachmittag','Einchecken, Pool und Erholung'],['Abend','Silvesteressen im Hotel']],
     tip:'Am ersten Tag nichts mehr unternehmen. Nach dem Nachtflug den Silvesterabend im Hotel verbringen.',
     warn:'Nach einem allfälligen obligatorischen Silvesterdinner fragen. Bei Luxushotels können Zusatzkosten anfallen.'},
@@ -507,20 +588,19 @@ const DAYS = [
     sched:[['07:00','Sigiriya Rock – Aufstieg ca. 1–1,5 h, total 2,5–3 h mit Besichtigung und Abstieg'],['11:00','Zurück ins Hotel, Mittagessen und Pause am Pool'],['15:00','Dambulla Cave Temple – ca. 1,5 h plus Anfahrt']],
     tip:'Früh starten: weniger Hitze, oft weniger Andrang. Pidurangala nicht zusätzlich einbauen – zwei grosse Aufstiege an einem Tag sind zu viel.',
     alt:'Wer Sonnenaufgänge und Aussichtspunkte liebt, kann Sigiriya Rock mit Pidurangala tauschen.'},
-  {d:'2027-01-03', title:'Ins Teehochland', route:'Sigiriya → Kandy → Madulkelle', drive:'4–5,5 h + Stopps', hotel:'mad', tags:['Transfer','Kultur'],
-    intro:'Vom tropischen Tiefland ins grüne Hochland, mit Zwischenstopp in Kandy.',
-    sched:[['08:30','Abfahrt Sigiriya'],['Mittag','Ankunft in Kandy: Zahntempel besichtigen und essen'],['Nachmittag','Weiterfahrt nach Madulkelle'],['Ankunft','Keine Aktivitäten mehr – Aussicht geniessen']],
-    warn:'Die letzten Kilometer führen über kleine Bergstrassen. Unbedingt bei Tageslicht ankommen.'},
+  {d:'2027-01-03', title:'Ins Teehochland', route:'Sigiriya → Kandy → Madulkelle', drive:'4–5 h netto + Stopps', hotel:'mad', tags:['Transfer','Kultur'],
+    intro:'Vom tropischen Tiefland ins grüne Hochland, mit Zwischenstopp in Kandy. Ab heute fährt euch der private Fahrer von Sheema Travels.',
+    sched:[['08:00','Abholung durch den Fahrer im Jetwing Vil Uyana'],['Mittag','Kandy: Zahntempel und Mittagessen, ca. 1,5 h'],['Nachmittag','Weiterfahrt nach Madulkelle, Ankunft ca. 16:30'],['Ankunft','Keine Aktivitäten mehr – Aussicht geniessen']],
+    tip:'Vor der Abfahrt den Vertrag des Fahrers unterschreiben und den Tachostand fotografieren.',
+    warn:'Die letzten Kilometer führen über eine schmale Bergstrasse. Vor der Dunkelheit (ca. 18:15) ankommen. Wird es knapp oder regnet es stark, Kandy auslassen.'},
   {d:'2027-01-04', title:'Mitten in den Teeplantagen', route:'Madulkelle', drive:'variabel', hotel:'mad', tags:['Natur','Relax'],
     intro:'Ruhe, Natur und ein aussergewöhnliches Hotel – vielleicht einer der schönsten Naturtage der Reise.',
     sched:[['Vormittag','Geführte Wanderung durch Teeplantagen und Wald'],['Mittag','Mittagessen im Hotel'],['Nachmittag','Pool, Spa oder Tee-Degustation'],['Abend','Abendessen mit Bergblick']],
     tip:'Keinen Ausflug zurück nach Kandy planen. Die Lodge bietet Wanderungen, Tee-Degustationen, Teefabrik-Besuche und Kochkurse an.'},
-  {d:'2027-01-05', title:'Die berühmte Zugfahrt nach Ella', route:'Madulkelle → Nanu Oya → Ella', drive:'5–7 h Auto · Zug optional', hotel:'ted', tags:['Transfer','Zug'],
-    intro:'Der Tag, den es am sorgfältigsten zu organisieren gilt. Die Lodge liegt nicht an der Bahnstrecke.',
-    sched:[['Morgen','Privater Fahrer Richtung Nanu Oya bzw. Ambewela'],['Zug','Mit dem Zug durch die Teeplantagen nach Ella'],['Ankunft','Fahrer bringt das Gepäck separat und holt euch am Bahnhof Ella ab']],
-    warn:'Nach den schweren Schäden Ende 2025 war die Hochlandbahn 2026 zeitweise nur auf Teilabschnitten befahrbar. Fahrplan und Streckenstatus näher am Datum prüfen.',
-    alt:'Plan B: Fährt kein passender Zug, bringt euch der Fahrer direkt nach Ella – mit Stopps an Aussichtspunkten, Teeplantagen und einem Wasserfall. Auch ohne Zug landschaftlich wunderschön.',
-    link:['Sri Lanka Railways – Sitzplatzreservierung','https://seatreservation.railway.gov.lk']},
+  {d:'2027-01-05', title:'Durchs Hochland nach Ella', route:'Madulkelle → Nuwara Eliya → Ella', drive:'6–7 h inkl. Pausen', hotel:'ted', tags:['Transfer','Natur'],
+    intro:'Der längste Fahrtag der Reise, ganz mit dem Auto durch die Teeplantagen.',
+    sched:[['08:00','Abfahrt in Madulkelle'],['Unterwegs','Ramboda-Wasserfälle und eine Teefabrik'],['Mittag','Mittagessen in Nuwara Eliya'],['15:00–16:00','Ankunft im Te Dalu, Ella']],
+    warn:'Bei Regen besteht im Hochland Erdrutschgefahr. Die Route legt der Fahrer fest.'},
   {d:'2027-01-06', title:'Nine Arch Bridge und Little Adam’s Peak', route:'Ella', drive:'kurze Transfers + Wanderung', hotel:'ted', tags:['Wandern'],
     intro:'Die zwei bekanntesten Sehenswürdigkeiten rund um Ella kombiniert.',
     sched:[['Vormittag','Nine Arch Bridge, ca. 1–1,5 h'],['Anschliessend','Little Adam’s Peak – einfache Wanderung, 1–2 h'],['Nachmittag','Zurück ins Hotel: Pool, Massage, Berglandschaft']],
@@ -568,30 +648,95 @@ const DAYS = [
 const BUDGET = [
   {k:'Hotels', v:8407, st:'berechnet', c:'var(--maroon)'},
   {k:'Flüge SWISS', v:2938, st:'fix', c:'var(--ocean)'},
-  {k:'Fahrer & Transfers', v:950, st:'Budget', c:'var(--tea)'},
+  {k:'Fahrer Sheema 03.–10.01.', v:437, st:'gebucht', c:'var(--tea)'},
+  {k:'Weitere Transfers', v:513, st:'Budget', c:'var(--island-edge)'},
   {k:'Essen & Getränke', v:800, st:'Budget', c:'var(--gold)'},
   {k:'Safaris & Aktivitäten', v:650, st:'Budget', c:'var(--warn)'},
   {k:'Trinkgelder & Sonstiges', v:275, st:'Budget', c:'var(--muted)'}
 ];
 const TODOS = [
   {id:'t1', t:'Silvesterprogramm Jetwing Vil Uyana', n:'Nach Gala-Dinner, Programm und Pflichtzuschlag fragen', w:'jetzt'},
-  {id:'t2', t:'Privater Fahrer für die Rundreise', n:'Ideal 31.12.–10.01., spätere Transfers separat', w:'bald'},
-  {id:'t3', t:'Hochland-Zug am 05.01.', n:'Fahrplan und Streckenstatus prüfen, Sitzplätze reservieren', w:'Nov/Dez 2026'},
+  {id:'t8', t:'Zahlung Fahrer klären', n:'Wie und wann zahlen? Rechnung Sheema fällig 03.01.', w:'jetzt'},
+  {id:'t2', t:'Privater Fahrer 03.–10.01.', n:'Gebucht bei Sheema Travels, BK-SL5763', w:'gebucht', done:true},
+  {id:'t9', t:'Transfers 14. und 15.01.', n:'Tangalle → Galle und Galle → Negombo', w:'vor Reise'},
   {id:'t4', t:'Yala-Safaris buchen', n:'Nachmittag 08.01. und früh am 09.01.', w:'vor Reise'},
   {id:'t5', t:'Flughafentransfer 16.01.', n:'Abfahrt Jetwing Lagoon ca. 07:45', w:'vor Reise'},
   {id:'t6', t:'Elefantensafari Sigiriya', n:'Minneriya / Kaudulla / Hurulu nach aktueller Elefantenlage wählen', w:'kurz vor Ort'},
   {id:'t7', t:'Rekawa Schildkröten', n:'Nur wenn Sichtungs- und Wetterbedingungen passen', w:'vor Ort', opt:true}
 ];
 const TRANSFERS = [
-  ['31.12.','CMB → Sigiriya','Privater Fahrer · direkt nach Landung','3,5–4,5 h'],
-  ['03.01.','Sigiriya → Kandy → Madulkelle','Privater Fahrer · Kandy unterwegs','4–5,5 h'],
-  ['05.01.','Madulkelle → Ella','Fahrer + ggf. Zug · Fahrer nimmt Gepäck','5–7 h'],
-  ['08.01.','Ella → Yala','Privater Fahrer · Nachmittagssafari möglich','2,5–3,5 h'],
-  ['10.01.','Yala → Tangalle','Privater Fahrer · danach Strandteil','2–3 h'],
+  ['31.12.','CMB → Sigiriya','Transfer ab Flughafen · direkt nach Landung','3,5–4,5 h'],
+  ['03.01.','Sigiriya → Kandy → Madulkelle','Fahrer Sheema · Abholung 08:00','4–5 h + Stopps'],
+  ['05.01.','Madulkelle → Ella','Fahrer Sheema · über Nuwara Eliya, ohne Zug','6–7 h'],
+  ['08.01.','Ella → Yala','Fahrer Sheema · Abfahrt 09:00','2,5–3,5 h'],
+  ['10.01.','Yala → Tangalle','Fahrer Sheema · Ende des Auftrags','2–3 h'],
   ['14.01.','Tangalle → Galle','Separater Transfer','1,5–2,5 h'],
   ['15.01.','Galle → Negombo','Separater Transfer','2,5–3,5 h'],
   ['16.01.','Negombo → CMB','Hoteltransfer/Taxi · ab 07:45','25–40 min']
 ];
+
+
+/* ---------------- weather ---------------- */
+const WXP = {
+  sig:{n:'Sigiriya', q:'Wetter Sigiriya Sri Lanka'},
+  mad:{n:'Madulkelle', q:'Wetter Madulkelle Kandy Sri Lanka'},
+  ella:{n:'Ella', q:'Wetter Ella Sri Lanka'},
+  yala:{n:'Yala', q:'Wetter Yala Tissamaharama Sri Lanka'},
+  tang:{n:'Tangalle', q:'Wetter Tangalle Sri Lanka'},
+  galle:{n:'Galle', q:'Wetter Galle Sri Lanka'},
+  neg:{n:'Negombo', q:'Wetter Negombo Sri Lanka'}
+};
+const CLIM = {
+  ella:{hi:'22–25', lo:'16–19', t:'Häufig Schauer, meist nachmittags', c:'rain'},
+  yala:{hi:'29–31', lo:'22–24', t:'Gelegentlich Schauer', c:'partly'},
+  tang:{hi:'29–31', lo:'23–25', t:'Meist sonnig, kurze Schauer möglich', c:'partly'},
+  galle:{hi:'29–30', lo:'23–24', t:'Meist sonnig, kurze Schauer möglich', c:'partly'},
+  neg:{hi:'30–31', lo:'22–23', t:'Trockenzeit, meist sonnig', c:'sun'}
+};
+const WX = [
+  {d:'2026-12-31', p:'sig', hi:28, lo:23, r:75, c:'storm'},
+  {d:'2027-01-01', p:'sig', hi:29, lo:23, r:15, c:'partly'},
+  {d:'2027-01-02', p:'sig', hi:29, lo:23, r:15, c:'partly'},
+  {d:'2027-01-03', p:'mad', hi:23, lo:21, r:65, c:'rain', via:'Abfahrt Sigiriya: 28°, Regen 30 %'},
+  {d:'2027-01-04', p:'mad', hi:24, lo:21, r:35, c:'drizzle'},
+  {d:'2027-01-05', p:'ella', hi:23, lo:19, r:55, c:'storm', via:'Abfahrt Madulkelle: 24°, Regen 40 %'},
+  {d:'2027-01-06', p:'ella', hi:23, lo:19, r:55, c:'storm'},
+  {d:'2027-01-07', p:'ella'},
+  {d:'2027-01-08', p:'yala'}, {d:'2027-01-09', p:'yala'},
+  {d:'2027-01-10', p:'tang'}, {d:'2027-01-11', p:'tang'}, {d:'2027-01-12', p:'tang'}, {d:'2027-01-13', p:'tang'},
+  {d:'2027-01-14', p:'galle'},
+  {d:'2027-01-15', p:'neg'}, {d:'2027-01-16', p:'neg'}
+].map(w => w.hi==null ? {...w, ...CLIM[w.p], clim:true} : w);
+const WXT = {sun:'Sonnig', partly:'Teils bewölkt', cloud:'Bewölkt', drizzle:'Nieselregen', rain:'Regen', storm:'Gewitter'};
+function wxIcon(c){
+  const sun = '<g class="sun"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.2M2.5 9h1.2M4.4 4.4l.8.8M13.6 4.4l-.8.8"/></g>';
+  const cloud = '<path class="cl" d="M8 19h9.5a3.6 3.6 0 0 0 0-7.2 4.6 4.6 0 0 0-8.8-1.1A3.7 3.7 0 0 0 8 19z"/>';
+  const drops = '<path class="dr" d="M9 21.5l-.6 1.3M13 21.5l-.6 1.3M17 21.5l-.6 1.3"/>';
+  const bolt = '<path class="bolt" d="M13 18.5l-2 3h3l-2 2.5"/>';
+  const g = {sun:'<g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g>',
+    partly: sun + cloud, cloud: cloud, drizzle: cloud + drops, rain: cloud + drops, storm: cloud + bolt}[c] || cloud;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`;
+}
+const WXBY = Object.fromEntries(WX.map(w=>[w.d,w]));
+function wxChip(d){
+  const w = WXBY[d]; if (!w) return '';
+  return `<span class="wx">${wxIcon(w.c)}${w.clim ? `typ. ${w.hi}°` : `${w.hi}° / ${w.lo}° · ${w.r} %`}</span>`;
+}
+function renderWx(){
+  const groups = [];
+  WX.forEach(w => { const g = groups[groups.length-1]; if (g && g.p===w.p) g.items.push(w); else groups.push({p:w.p, items:[w]}); });
+  $('#wx').innerHTML = groups.map(g => `
+    <div class="wxplace"><h2>${WXP[g.p].n}</h2><a href="https://www.google.com/search?q=${encodeURIComponent(WXP[g.p].q)}" target="_blank" rel="noopener">Aktuelle Prognose ↗</a></div>
+    <ul class="wxrows">${g.items.map(w => `
+      <li class="${w.clim?'clim':''}" data-jump="${w.d}">
+        <span class="wxd"><span>${wd(w.d)}</span><b>${fmt(w.d,{day:'numeric'}).replace('.','')}</b><span>${fmt(w.d,{month:'short'}).replace('.','')}</span></span>
+        <span class="wxi">${wxIcon(w.c)}</span>
+        <span class="wxt">${w.clim
+          ? `<b>${esc(w.t)}<span class="typ">typisch Januar</span></b>`
+          : `<b>${WXT[w.c]}<span class="fc">Prognose</span></b><small>Regenrisiko ${w.r} %</small><span class="rbar"><i style="width:${w.r}%"></i></span>${w.via?`<small>${esc(w.via)}</small>`:''}`}</span>
+        <span class="wxtemp"><b>${w.hi}°</b><span>${w.lo}°</span></span>
+      </li>`).join('')}</ul>`).join('');
+}
 
 /* ---------------- helpers ---------------- */
 const $ = s => document.querySelector(s);
@@ -638,7 +783,7 @@ function renderHome(){
     t.innerHTML = `<div class="eyebrow">Heute · ${wd(d.d)} ${dm(d.d)}</div><h3>${esc(d.title)}</h3><p>${esc(d.route)}${d.drive?' · '+esc(d.drive):''}${h?'<br>Übernachtung: '+esc(h.name):''}</p><button class="linkbtn" data-jump="${d.d}">Tagesprogramm ansehen →</button>`;
   } else if (STATE.phase==='before'){
     const open = TODOS.filter(x=>!isDone(x.id)).length;
-    t.innerHTML = `<div class="eyebrow">Als Nächstes</div><h3>${open} offene Punkte vor der Reise</h3><p>Silvesterprogramm im Vil Uyana klären und den privaten Fahrer für 31.12.–10.01. organisieren.</p><button class="linkbtn" data-go="mehr">Planung öffnen →</button>`;
+    t.innerHTML = `<div class="eyebrow">Als Nächstes</div><h3>${open} offene Punkte vor der Reise</h3><p>Zahlung des Fahrers mit Sheema Travels klären und die Transfers ab dem 14.01. organisieren.</p><button class="linkbtn" data-go="mehr">Planung öffnen →</button>`;
   } else {
     t.innerHTML = `<div class="eyebrow">Zurück in Zürich</div><h3>Willkommen zuhause</h3><p>Die ganze Route bleibt hier zum Nachschauen.</p><button class="linkbtn" data-go="karte">Karte ansehen →</button>`;
   }
@@ -666,7 +811,7 @@ function renderDays(){
         <div class="day-title">
           <div class="eyebrow">${i===0?'Anreise':'Tag '+i}</div>
           <h3>${esc(d.title)}</h3>
-          <div class="route"><span><b>${esc(d.route)}</b></span>${d.drive?`<span>${esc(d.drive)}</span>`:''}</div>
+          <div class="route"><span><b>${esc(d.route)}</b></span>${d.drive?`<span>${esc(d.drive)}</span>`:''}${wxChip(d.d)}</div>
           <div class="tags">${d.tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}</div>
         </div>
       </div>
@@ -710,7 +855,7 @@ function renderHotels(){
 /* ---------------- more ---------------- */
 let DONE = {};
 try { DONE = JSON.parse(localStorage.getItem('lk-todos')||'{}') || {}; } catch(e) { DONE = {}; }
-function isDone(id){ return !!DONE[id]; }
+function isDone(id){ if (id in DONE) return !!DONE[id]; const t = TODOS.find(x=>x.id===id); return !!(t && t.done); }
 function renderMore(){
   const total = BUDGET.reduce((s,x)=>s+x.v,0);
   $('#budget').innerHTML = `<div class="budget-total"><b class="num">${chf(total)}</b><span>Gesamtschätzung<br>${chf(total/2)} pro Person</span></div>
@@ -748,7 +893,7 @@ function initMap(){
 
   routeLayer = L.layerGroup().addTo(map);
   LEGS_ROAD.forEach(l=>L.polyline(l,{className:'route-road',interactive:false,smoothFactor:1}).addTo(routeLayer));
-  L.polyline(LEG_TRAIN,{className:'route-train',interactive:false}).addTo(routeLayer);
+  L.polyline(LEG_TRAIN,{className:'route-road',interactive:false}).addTo(routeLayer);
 
   poiLayer = L.layerGroup().addTo(map);
   POIS.forEach(p=>{
@@ -819,7 +964,7 @@ $('#tgPoi').addEventListener('click', e=>{ const on = e.currentTarget.getAttribu
 $('#fitAll').addEventListener('click', ()=>{ if(map){ map.closePopup(); fitAll(true);} });
 
 /* ---------------- navigation ---------------- */
-const VIEWS = ['home','karte','tage','hotels','mehr'];
+const VIEWS = ['home','karte','tage','wetter','hotels','mehr'];
 function go(name, opts={}){
   if (!VIEWS.includes(name)) name='home';
   document.querySelectorAll('.view').forEach(v=>v.hidden = v.dataset.view!==name);
@@ -850,8 +995,16 @@ document.addEventListener('click', e=>{
   else if (t.dataset.sel && t.classList.contains('hcard')) select(t.dataset.sel, true, true);
 });
 
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const txt = b.dataset.copy, done = () => { const o = b.textContent; b.textContent = 'Kopiert'; setTimeout(()=>b.textContent = o, 1500); };
+  const fallback = () => { const r = document.createRange(); const n = b.previousElementSibling || b.parentNode; r.selectNodeContents(n); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+  try { navigator.clipboard.writeText(txt).then(done, fallback); } catch(err) { fallback(); }
+});
+
 /* ---------------- boot ---------------- */
-renderHome(); renderDays(); renderHotels(); renderMore(); renderCarousel();
+renderHome(); renderDays(); renderWx(); renderHotels(); renderMore(); renderCarousel();
 tick(); setInterval(tick, 15000);
 const start = (location.hash||'').slice(1);
 go(VIEWS.includes(start)?start:'home', {keepHash:true, day: start==='tage'?focusDay:undefined});
